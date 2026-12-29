@@ -36,3 +36,6 @@ jobs:
 
       - name: Verify AWS Authentication
         run: aws sts get-caller-identity
+      - name: Deploy Website to S3
+        run: |
+          aws s3 sync website/ s3://geetha-aws-cicd-website-2026/ --delete
