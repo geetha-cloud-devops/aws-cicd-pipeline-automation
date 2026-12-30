@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Debug GitHub OIDC Claims
         shell: bash
@@ -29,7 +29,7 @@ jobs:
           PAYLOAD=$(echo "$TOKEN" | cut -d '.' -f2)
           python3 -c 'import base64,json,sys; p=sys.argv[1]; d=json.loads(base64.urlsafe_b64decode(p + "=" * (-len(p) % 4))); print(json.dumps({k:d.get(k) for k in ("iss","aud","sub")}, indent=2))' "$PAYLOAD"
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::762131618371:role/GitHubActions-S3-CloudFront-Deploy-Role
           aws-region: ap-south-1
