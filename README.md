@@ -54,3 +54,7 @@ https://detpe193dlpj.cloudfront.net
 Geetha V
 
 AWS | Linux | Cloud Computing | DevOps
+
+## Live Website Screenshot
+
+![Live Website](screenshots/website-live.png)
